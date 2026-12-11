@@ -695,7 +695,9 @@
     slotsEl.setAttribute("role", "group");
     var tilesEl = el("div", "battle-tiles");
     var keys = el("p", "sr-only", "Number keys 1 through 9 match the syllable tiles from left to right, top row first.");
-    fight.append(hud, arena, prompt, slotsEl, tilesEl, keys);
+    var answers = el("div", "battle-answers");
+    answers.append(prompt, slotsEl, tilesEl, keys);
+    fight.append(hud, arena, answers);
     app.append(fight);
 
     heroSprite.addEventListener("animationend", function (event) {
