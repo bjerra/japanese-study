@@ -1767,6 +1767,13 @@ body.is-fighting #battle-app {
 .battle-banner[hidden],
 .slash[hidden] { display: none !important; }
 
+.battle-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-height: 0;
+}
+
 .battle-prompt {
   flex: 0 0 auto;
   margin: 0;
@@ -1910,34 +1917,44 @@ body.is-fighting #battle-app {
   .tile-key { display: block; }
 }
 
-/* Phones, and any short window: drop the site header, pin a compact lane
-   under the HUD, and leave the height for a large kanji prompt and 44px+ tiles.
-   Eight syllables stay on two rows inside a 375×550 Safari viewport. */
-@media (max-width: 40rem), (max-height: 720px) {
+/* Phone fight: under the HUD, the lane and the answer area are equal rows.
+   Syllable buttons sit at the bottom of the lower half, above the home indicator. */
+@media (max-width: 40rem) {
   body.is-fighting .site-header { display: none; }
 
   body.is-fighting .battle-main {
     width: min(48rem, calc(100% - 0.5rem));
-    padding: 0.15rem 0 calc(0.35rem + env(safe-area-inset-bottom));
+    padding: 0;
   }
 
   .battle-fight {
-    justify-content: flex-start;
-    gap: 0.4rem;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.2rem;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
 
   .battle-hud { min-height: 0; }
 
   .battle-arena {
-    flex: 0 0 auto;
-    height: 7.5rem;
+    flex: none;
+    height: auto;
     min-height: 0;
   }
 
-  .actor-svg { width: 3.5rem; height: 3.85rem; }
+  .battle-answers {
+    flex: none;
+    min-height: 0;
+    gap: 0.2rem;
+    overflow: hidden;
+  }
+
+  .battle-tiles { margin-top: auto; }
+
+  .actor-svg { width: 4.25rem; height: 4.65rem; }
 
   .hero,
-  .enemy { bottom: 0.15rem; }
+  .enemy { bottom: 0.2rem; }
 
   .enemy-placard {
     margin-bottom: 0;
@@ -1946,19 +1963,19 @@ body.is-fighting #battle-app {
   }
 
   .battle-prompt {
-    font-size: 2.05rem;
-    line-height: 1.15;
+    font-size: 2rem;
+    line-height: 1.05;
   }
 
   .battle-slots,
-  .battle-tiles { gap: 0.4rem; }
+  .battle-tiles { gap: 0.25rem; }
 
   .battle-fight .slot,
   .battle-fight .tile {
     min-width: 3rem;
     min-height: 3rem;
-    padding: 0.15rem 0.45rem;
-    font-size: 1.35rem;
+    padding: 0.15rem 0.4rem;
+    font-size: 1.3rem;
   }
 }
 
