@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A battle game: spell each enemy's reading before it reaches you.">
+  <title>Battle · Japanese Study</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">Japanese Study</a>
+      <div class="bar-actions">
+        <a class="header-link" href="game.html" aria-current="page">Game</a>
+        <a class="header-link" href="kanji.html">Kanji</a>
+        <button id="lesson-menu-open" class="menu-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="lesson-menu">Lessons</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap battle-main">
+    <p id="battle-status" class="panel">Loading words…</p>
+    <p id="battle-live" class="sr-only" role="status" aria-live="polite"></p>
+    <div id="battle-app" hidden></div>
+  </main>
+  <noscript>
+    <p class="wrap panel error">This site needs JavaScript to play the battle game.</p>
+  </noscript>
+  <script src="js/progress.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

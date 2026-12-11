@@ -14,7 +14,7 @@ From the repo root:
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000/> (home) and <http://localhost:8000/lesson.html?id=morning-coffee> (sample lesson).
+Open <http://localhost:8000/> (home), <http://localhost:8000/lesson.html?id=morning-coffee> (sample lesson), and <http://localhost:8000/game.html> (battle).
 
 Fetch is blocked on `file://`, so open the site through a local server or GitHub Pages. Paths are relative and work at the project-site prefix `/japanese-study/`.
 
@@ -25,7 +25,7 @@ Touch only these things:
 1. Create `lessons/<id>.json`.
 2. Add `"<id>"` to the `lessons` array in `lessons/index.json`, or, if the lesson is one part of a longer story, add it to that story's `parts` array.
 
-Do not edit HTML, CSS, or JS to add a lesson. Standalone lessons are listed in index order. Parts of a story are listed in `parts` order, and that same order is where the previous and next links come from. The Kanji page reads this index and the lesson files when it opens, so new vocabulary shows up there with no extra step.
+Do not edit HTML, CSS, or JS to add a lesson. Standalone lessons are listed in index order. Parts of a story are listed in `parts` order, and that same order is where the previous and next links come from. The Kanji page and the battle game read this index and the lesson files when they open, so new vocabulary shows up there with no extra step.
 
 `<id>` rules:
 
@@ -144,6 +144,8 @@ The **Lessons** button in the header, on the home page and on every lesson, open
 
 **Mark as cleared** sits on each lesson page. Press it again to undo. The choice is stored in this browser only, under the localStorage key `japanese-study-cleared` (a list of lesson ids). Cleared lessons show a checkmark on the home page and in the Lessons menu. Each story shows how many of its parts are cleared, such as `5/18 cleared`. Finishing the vocabulary game offers the same toggle and does not mark the lesson by itself.
 
+**Game**, in the header, at the top of the Lessons menu, and on the home page next to Kanji, opens `game.html`. Kanji from the lessons are ordered N5, N4, N3, N2, N1, then no JLPT level, and grouped into waves of about five. Each kanji keeps up to three vocabulary words (shorter compounds first), and a word is not repeated inside that wave. Open a level to preview every word — the kanji, its reading, and the English — choose Slow, Normal, or Fast, then start the fight. Your character stands on the left. Each enemy walks in from the right with one word. Tap the shuffled syllables in order, the same split as the vocabulary game, and each correct syllable attacks. A wrong syllable shakes and does not fill a slot. You have three hearts. If an enemy reaches you, you lose a heart and see that word's reading and meaning. At zero hearts the run ends with your score, how many enemies you defeated, and the missed words. Finishing a wave stores a checkmark and that level's best score in this browser under `japanese-study-battle`.
+
 **Kanji**, in the header and at the top of the Lessons menu, opens `kanji.html`. It gathers every vocabulary entry from the index, splits each word into its kanji, and groups those kanji by approximate JLPT level (N5, then N4, N3, N2, N1, then kanji with no level). Each kanji starts as a compact tile in a grid, with its mastery on the tile. Open a tile, or use **Expand all**, for the meaning, readings, words, and **Practice**. The same word in several lessons is listed once, with a link to each lesson. Search matches the kanji, its readings and meanings, and the lesson words. A level chip narrows the list.
 
 The spelling game on that page is the same tile game as a lesson. Practice all collected words, one JLPT level, the words that match the current search and level filter, or one kanji (the **Practice** button on its card). A point is a first-try correct reading. The round ends with that session score. Each finished word is stored in this browser under `japanese-study-vocab-scores`: attempts, how many were right on the first try, and whether the latest try was first-try (`first`) or only after a miss (`later`). A word is mastered when the latest try was `first`. The list shows that as `2/5 mastered` on the card and for the level, with a bar that turns green when every word on it is mastered. **Reset scores** clears the saved results after a confirm.
@@ -164,7 +166,7 @@ Each lesson has three tabs: **Reading**, **Grammar**, and **Vocab**. Reading is 
 - The vocabulary game spells each kanji headword from its `reading`. The game needs no extra fields. While a word is still unsolved, furigana, the title reading, and the vocabulary reading column are hidden, including if you switch back to Reading.
 - If a lesson has `credit`, that source note is shown under the title.
 
-Tiles are the reading split into kana. A small kana (ゃゅょぁぃぅぇぉゎ, and the katakana forms) stays on the preceding kana, so `きょう` is the tiles `きょ` and `う`. `っ`, `ん`, and `ー` are their own tiles. Repeated kana are repeated tiles. Headwords with no kanji, such as `コーヒー`, are skipped because the prompt would already be the answer.
+Tiles are the reading split into kana. The battle game uses this same split. A small kana (ゃゅょぁぃぅぇぉゎ, and the katakana forms) stays on the preceding kana, so `きょう` is the tiles `きょ` and `う`. `っ`, `ん`, and `ー` are their own tiles. Repeated kana are repeated tiles. Headwords with no kanji, such as `コーヒー`, are skipped because the prompt would already be the answer.
 
 ## Kanji levels
 
