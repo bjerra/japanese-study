@@ -24,12 +24,17 @@
     close.type = "button";
     close.className = "menu-close";
     close.textContent = "Close";
+    var gameLink = document.createElement("a");
+    gameLink.className = "menu-kanji";
+    gameLink.href = "game.html";
+    gameLink.textContent = "Game";
+    if (/(^|\/)game\.html$/.test(location.pathname)) gameLink.setAttribute("aria-current", "page");
     var kanjiLink = document.createElement("a");
     kanjiLink.className = "menu-kanji";
     kanjiLink.href = "kanji.html";
     kanjiLink.textContent = "Kanji";
     if (/(^|\/)kanji\.html$/.test(location.pathname)) kanjiLink.setAttribute("aria-current", "page");
-    head.append(title, kanjiLink, close);
+    head.append(title, gameLink, kanjiLink, close);
 
     var body = document.createElement("div");
     body.className = "lesson-menu-body";

@@ -13,6 +13,7 @@
     <div class="wrap bar">
       <a class="brand" href="index.html">Japanese Study</a>
       <div class="bar-actions">
+        <a class="header-link" href="game.html">Game</a>
         <a class="header-link" href="kanji.html">Kanji</a>
         <button id="lesson-menu-open" class="menu-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="lesson-menu">Lessons</button>
       </div>
@@ -22,11 +23,18 @@
     <p class="page-kicker">Lessons</p>
     <h1>Japanese Study</h1>
     <p class="lede">Reading practice for coached lessons. Kanji stay unmarked until you tap a word or show every reading.</p>
-    <a class="lesson-card kanji-entry" href="kanji.html">
-      <p class="level">Kanji</p>
-      <h2>Kanji from every lesson</h2>
-      <p class="card-summary">Grouped by character and approximate JLPT level, with a spelling game and saved scores.</p>
-    </a>
+    <div class="entry-row">
+      <a class="lesson-card kanji-entry" href="kanji.html">
+        <p class="level">Kanji</p>
+        <h2>Kanji from every lesson</h2>
+        <p class="card-summary">Grouped by character and approximate JLPT level, with a spelling game and saved scores.</p>
+      </a>
+      <a class="lesson-card game-entry" href="game.html">
+        <p class="level">Game</p>
+        <h2>Battle</h2>
+        <p class="card-summary">Spell each enemy's reading before it reaches you. Levels follow the kanji in these lessons, with a preview before the fight.</p>
+      </a>
+    </div>
     <p id="status" class="panel">Loading lessons…</p>
     <ul id="lesson-list" class="lesson-list"></ul>
     <div id="stories"></div>
