@@ -1530,10 +1530,14 @@ body.readings-locked .kanji-word-reading { visibility: hidden; }
 
 body.is-fighting {
   position: fixed;
-  inset: 0;
+  top: var(--battle-top, 0px);
+  left: 0;
+  right: 0;
   width: 100%;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: -webkit-fill-available;
+  height: 100svh;
+  height: var(--battle-height, 100svh);
+  max-height: var(--battle-height, 100svh);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1547,6 +1551,7 @@ body.is-fighting .site-header .bar {
 
 body.is-fighting .battle-main {
   flex: 1 1 auto;
+  height: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -1556,6 +1561,7 @@ body.is-fighting .battle-main {
 
 body.is-fighting #battle-app {
   flex: 1 1 auto;
+  height: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -1563,6 +1569,7 @@ body.is-fighting #battle-app {
 
 .battle-fight {
   flex: 1 1 auto;
+  height: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -1929,7 +1936,8 @@ body.is-fighting #battle-app {
 
   .battle-fight {
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) minmax(min-content, 1fr);
+    align-content: stretch;
     gap: 0.2rem;
     padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
@@ -1940,13 +1948,14 @@ body.is-fighting #battle-app {
     flex: none;
     height: auto;
     min-height: 0;
+    overflow: hidden;
   }
 
   .battle-answers {
     flex: none;
-    min-height: 0;
+    min-height: min-content;
     gap: 0.2rem;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .battle-tiles { margin-top: auto; }
