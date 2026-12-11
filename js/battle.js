@@ -611,42 +611,10 @@
     });
   }
 
-  function syncBattleViewport() {
-    var view = window.visualViewport;
-    var height = view && view.height ? view.height : window.innerHeight;
-    var top = view && isFinite(view.offsetTop) ? view.offsetTop : 0;
-    var rootStyle = document.documentElement.style;
-    rootStyle.setProperty("--battle-height", Math.round(height) + "px");
-    rootStyle.setProperty("--battle-top", Math.round(top) + "px");
-  }
-
-  function clearBattleViewport() {
-    var view = window.visualViewport;
-    window.removeEventListener("resize", syncBattleViewport);
-    if (view) {
-      view.removeEventListener("resize", syncBattleViewport);
-      view.removeEventListener("scroll", syncBattleViewport);
-    }
-    document.documentElement.style.removeProperty("--battle-height");
-    document.documentElement.style.removeProperty("--battle-top");
-  }
-
-  function watchBattleViewport() {
-    clearBattleViewport();
-    syncBattleViewport();
-    var view = window.visualViewport;
-    window.addEventListener("resize", syncBattleViewport);
-    if (view) {
-      view.addEventListener("resize", syncBattleViewport);
-      view.addEventListener("scroll", syncBattleViewport);
-    }
-  }
-
   function startFight(level) {
     stopRun();
     current = level;
     document.body.classList.add("is-fighting");
-    watchBattleViewport();
     window.scrollTo(0, 0);
 
     var queue = shuffle(wordsOf(level));
@@ -750,7 +718,6 @@
     function halt() {
       token = null;
       document.body.classList.remove("is-fighting");
-      clearBattleViewport();
       cancelAnimationFrame(raf);
       timers.forEach(function (id) { clearTimeout(id); });
       timers = [];

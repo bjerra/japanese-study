@@ -1530,14 +1530,7 @@ body.readings-locked .kanji-word-reading { visibility: hidden; }
 
 body.is-fighting {
   position: fixed;
-  top: var(--battle-top, 0px);
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: -webkit-fill-available;
-  height: 100svh;
-  height: var(--battle-height, 100svh);
-  max-height: var(--battle-height, 100svh);
+  inset: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1924,22 +1917,33 @@ body.is-fighting #battle-app {
   .tile-key { display: block; }
 }
 
-/* Phone fight: under the HUD, the lane and the answer area are equal rows.
-   Syllable buttons sit at the bottom of the lower half, above the home indicator. */
-@media (max-width: 40rem) {
+/* Phone, and any short window (iPhone SE landscape is 667px wide, so a
+   640px breakpoint misses it). The fight itself is fixed to the visible
+   viewport. inset: 0 follows Chrome/Safari toolbars; a vh height does not. */
+@media (max-width: 760px), (max-height: 520px) {
   body.is-fighting .site-header { display: none; }
 
-  body.is-fighting .battle-main {
-    width: min(48rem, calc(100% - 0.5rem));
-    padding: 0;
-  }
+  body.is-fighting .battle-main { padding: 0; width: auto; }
 
   .battle-fight {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    width: auto;
+    height: auto;
+    max-height: none;
+    margin: 0;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) minmax(min-content, 1fr);
     align-content: stretch;
     gap: 0.2rem;
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    padding:
+      0.2rem
+      max(0.4rem, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom))
+      max(0.4rem, env(safe-area-inset-left));
+    background: var(--bg);
+    overflow: hidden;
   }
 
   .battle-hud { min-height: 0; }
@@ -1953,17 +1957,17 @@ body.is-fighting #battle-app {
 
   .battle-answers {
     flex: none;
-    min-height: min-content;
+    min-height: 0;
     gap: 0.2rem;
     overflow: visible;
   }
 
   .battle-tiles { margin-top: auto; }
 
-  .actor-svg { width: 4.25rem; height: 4.65rem; }
+  .actor-svg { width: 4rem; height: 4.4rem; }
 
   .hero,
-  .enemy { bottom: 0.2rem; }
+  .enemy { bottom: 0.15rem; }
 
   .enemy-placard {
     margin-bottom: 0;
@@ -1985,6 +1989,30 @@ body.is-fighting #battle-app {
     min-height: 3rem;
     padding: 0.15rem 0.4rem;
     font-size: 1.3rem;
+  }
+}
+
+@media (max-height: 420px) {
+  .battle-fight { gap: 0.15rem; }
+
+  .battle-answers { gap: 0.12rem; }
+
+  .actor-svg { width: 2.4rem; height: 2.65rem; }
+
+  .battle-prompt {
+    font-size: 1.45rem;
+    line-height: 1;
+  }
+
+  .battle-slots,
+  .battle-tiles { gap: 0.2rem; }
+
+  .battle-fight .slot,
+  .battle-fight .tile {
+    min-width: 2.75rem;
+    min-height: 2.5rem;
+    padding: 0.1rem 0.3rem;
+    font-size: 1.15rem;
   }
 }
 
